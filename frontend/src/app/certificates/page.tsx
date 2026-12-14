@@ -1,9 +1,9 @@
-import CertificatesPage from "@/components/cer"
+import type { Metadata } from "next"
 
-export default function ContactPage() {
-    return (
-        <div>
-            <CertificatesPage />
-        </div>
-    )
+import Certificates from "@/components/cer"
+
+export const metadata: Metadata = { title: "Certificates" }
+
+export default function CertificatesPage() {
+    return <Certificates />
 }

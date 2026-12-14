@@ -1,9 +1,9 @@
+import type { Metadata } from "next"
+
 import Works from "@/components/works"
 
-export default function MyWorks() {
-    return (
-        <div>
-            <Works />
-        </div>
-    )
+export const metadata: Metadata = { title: "Works" }
+
+export default function WorksPage() {
+    return <Works />
 }
