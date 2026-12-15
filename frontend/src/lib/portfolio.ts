@@ -323,6 +323,10 @@ export const skill_groups = [
         skills: ["Robotics & Automation Systems", "Arduino Programming & IoT Development", "PCB Design", "CAD Design & 3D Printing", "Mechanical Skills"],
     },
     {
+        title: "Tools & Platforms",
+        skills: ["Git & GitHub", "Linux", "Docker", "GitHub Actions", "Onshape", "EasyEDA"],
+    },
+    {
         title: "Workflow",
         skills: ["Agile", "Scrum", "Waterfall"],
     },
