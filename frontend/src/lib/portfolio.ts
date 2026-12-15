@@ -323,6 +323,10 @@ export const skill_groups = [
         skills: ["Robotics & Automation Systems", "Arduino Programming & IoT Development", "PCB Design", "CAD Design & 3D Printing", "Mechanical Skills"],
     },
     {
+        title: "Workflow",
+        skills: ["Agile", "Scrum", "Waterfall"],
+    },
+    {
         title: "Soft Skills",
         skills: ["Active Learner", "Teamwork and Collaboration", "Problem Solving", "Adaptability and Flexibility", "Project Management (Leading Small-Scale Projects)", "Time Management"],
     },
