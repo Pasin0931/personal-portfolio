@@ -57,6 +57,14 @@ export default function AboutMe() {
                     </Block>
                 </div>
             </div>
+
+            <a
+                href="/fibo_portfolio.pdf"
+                download
+                className="w-fit rounded-md border border-border bg-card px-4 py-2 font-medium text-brand hover:bg-muted"
+            >
+                My highschool portfolio (PDF)
+            </a>
         </div>
     )
 }
