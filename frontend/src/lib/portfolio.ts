@@ -433,7 +433,7 @@ export const experiences = [
         title: "KuTech",
         role: "Fullstack Developer",
         content: "I joined my university's technology club as a Full-Stack Developer, where I collaborate with cross-functional teams to develop web applications and software solutions.",
-        contributions: ["WE KU (Aomsin team) - Fullstack (Ongoing)", "KU Tech x Nisit Deden (backend team) - Backend (Ongoing)"],
+        contributions: ["WE KU (Aomsin team) - Fullstack (Ongoing)", "KU Tech x KU Start Up Assessment Platform - Fullstack (Done)"],
     },
     {
         id: "3",
