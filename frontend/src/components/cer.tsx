@@ -4,19 +4,24 @@ import { useCallback, useState } from "react"
 import Image from "next/image"
 
 import Lightbox from "@/components/lightbox"
+import StageSwitch from "@/components/stage-switch"
 import { Card } from "@/components/ui/card"
-import { certificates } from "@/lib/portfolio"
+import { certificates, type Stage } from "@/lib/portfolio"
 
 export default function Certificates() {
+    const [stage, setStage] = useState<Stage>("College")
     const [picture, setPicture] = useState<{ src: string; alt: string } | null>(null)
     const close = useCallback(() => setPicture(null), [])
 
     return (
         <div className="flex flex-col gap-6">
-            <h1 className="text-2xl font-semibold text-brand">Certificates</h1>
+            <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
+                <h1 className="text-2xl font-semibold text-brand">Certificates</h1>
+                <StageSwitch label="Show certificates from" items={certificates} stage={stage} onChange={setStage} />
+            </div>
 
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                {certificates.map((cert, index) => (
+                {certificates.filter((cert) => cert.stage === stage).map((cert, index) => (
                     <button
                         key={cert.id}
                         type="button"

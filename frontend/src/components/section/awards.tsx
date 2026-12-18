@@ -6,19 +6,23 @@ import { CalendarDays, MapPin, Medal } from "lucide-react"
 
 import { SectionTitle } from "@/components/block"
 import Lightbox from "@/components/lightbox"
+import StageSwitch from "@/components/stage-switch"
 import { Badge } from "@/components/ui/badge"
 import { Card } from "@/components/ui/card"
-import { awards, MEDAL_COLORS } from "@/lib/portfolio"
+import { awards, MEDAL_COLORS, type Stage } from "@/lib/portfolio"
 
 export default function AwardsSection() {
+    const [stage, setStage] = useState<Stage>("College")
     const [picture, setPicture] = useState<{ src: string; alt: string } | null>(null)
     const close = useCallback(() => setPicture(null), [])
 
     return (
         <section id="awards" className="mt-4 flex scroll-mt-20 flex-col gap-5">
-            <SectionTitle title="Awards" count={awards.length} />
+            <SectionTitle title="Awards" count={awards.length}>
+                <StageSwitch label="Show awards from" items={awards} stage={stage} onChange={setStage} />
+            </SectionTitle>
 
-            {awards.map((award) => (
+            {awards.filter((award) => award.stage === stage).map((award) => (
                 <Card key={award.id} className="relative gap-6 p-5 pb-6 lg:flex-row lg:items-center lg:justify-between">
                     <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
@@ -38,10 +42,12 @@ export default function AwardsSection() {
                                 <CalendarDays aria-hidden className="size-3.5 shrink-0" />
                                 <span className="font-mono">{award.date}</span>
                             </span>
-                            <span className="flex items-center gap-1.5">
-                                <MapPin aria-hidden className="size-3.5 shrink-0" />
-                                {award.location}
-                            </span>
+                            {award.location && (
+                                <span className="flex items-center gap-1.5">
+                                    <MapPin aria-hidden className="size-3.5 shrink-0" />
+                                    {award.location}
+                                </span>
+                            )}
                         </div>
                     </div>
 

@@ -25,11 +25,15 @@ export function Chips({ items }: { items: string[] }) {
     )
 }
 
-export function SectionTitle({ title, count }: { title: string; count: number }) {
+// Children go on the right side of the title
+export function SectionTitle({ title, count, children }: { title: string; count: number; children?: ReactNode }) {
     return (
-        <div className="flex items-baseline gap-3 border-b border-border pb-3">
-            <h2 className="text-xl font-semibold">{title}</h2>
-            <span className="font-mono text-sm text-muted-foreground">{count}</span>
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 border-b border-border pb-3">
+            <div className="flex items-baseline gap-3">
+                <h2 className="text-xl font-semibold">{title}</h2>
+                <span className="font-mono text-sm text-muted-foreground">{count}</span>
+            </div>
+            {children}
         </div>
     )
 }

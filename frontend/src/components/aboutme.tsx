@@ -3,7 +3,7 @@ import Image from "next/image"
 import Block, { Chips } from "@/components/block"
 import { Card } from "@/components/ui/card"
 
-const focus = ["ROS 2", "Computer Vision", "AI & Machine Learning", "Data Science", "Full-Stack Development"]
+const focus = ["ROS 2", "AI & Machine Learning", "DevOps", "Networking", "Full-Stack Development"]
 
 export default function AboutMe() {
     return (
